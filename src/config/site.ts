@@ -98,18 +98,13 @@ export const CONTATO: Contatos = {
 };
 
 /**
- * Selo "Find us on KAYAK Guides", exibido no rodape de todas as paginas.
+ * Link do KAYAK Guides, exibido no rodape de todas as paginas.
  *
- * E o codigo de incorporacao do painel do KAYAK (tamanho "Medio", 150px),
- * colado letra por letra e posto no HTML sem nenhuma mudanca, nem nas aspas.
- * O KAYAK pede o codigo exatamente como fornecido e avisa que um codigo
- * modificado pode falhar na verificacao. Por isso nao ha `alt`, `rel` nem
- * classe aqui: o tamanho e o espaco ficam no rodape, em volta do codigo.
- * Ao trocar o selo no painel, colar aqui o codigo novo inteiro e conferir a
- * altura no Footer.astro. Deixe vazio para tirar o selo do site.
+ * E o endereco do "snippet de HTML" do painel do KAYAK, copiado sem mudanca.
+ * O snippet inteiro e montado no Footer.astro, com o texto de `rodape.kayak`,
+ * nos arquivos de i18n. Deixe vazio para tirar o link do site.
  */
-export const SELO_KAYAK =
-  "<a href='https://www.kayak.com.br/Rio-de-Janeiro.24146.guide' target='_blank'><img height='150px' src='https://content.r9cdn.net/frontier/assets/D3QWX7t9ZP.png'/></a>";
+export const LINK_KAYAK = 'https://www.kayak.com.br/Rio-de-Janeiro.24146.guide';
 
 /**
  * Idiomas em que a Olivia e a equipe atendem nos passeios.

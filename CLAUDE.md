@@ -381,36 +381,32 @@ evidentes, sem trocar palavras.
 Com seis itens, o menu não cabia em uma linha em 1024px ("Como eu trabalho" quebrava).
 O espaço entre os itens passou de 28 para 20px entre 1024 e 1280px.
 
-### O selo do KAYAK fica no rodapé
+### O link do KAYAK fica no rodapé
 
-A Olivia pediu o selo "Find us on KAYAK Guides" no site para ganhar as vantagens de
-parceira do KAYAK. Ele entrou no rodapé, embaixo do texto curto ao lado do logo:
-assim aparece em todas as páginas, e o laranja do selo funciona como credencial
-sobre o Atlântico sem disputar atenção com o botão do WhatsApp. É a única cor fora
-da paleta no site, e foi aceita por ser a marca de terceiros.
+A Olivia quer aparecer no KAYAK Guides e ganhar as vantagens de parceira. Para
+isso, o KAYAK pede um link do site para a página deles e o verifica pelo painel.
+O link fica no rodapé, embaixo do texto curto ao lado do logo, para aparecer em
+todas as páginas.
 
-O tamanho é o médio do painel do KAYAK, com 150px de altura, no lugar do pequeno,
-de 50px, usado antes. A imagem é carregada do servidor do KAYAK, e não da pasta do
-site, porque o CDN deles recusa downloads fora do navegador e porque é o selo
-oficial que eles reconhecem.
+É o "snippet de HTML" do painel: um parágrafo, "Encontre mais ideias sobre o que
+fazer no Guia de Viagem do KAYAK.", com o link no fim. O endereço fica em
+`LINK_KAYAK`, no `site.ts`, e o texto em `rodape.kayak`, nos arquivos de i18n. O
+`Footer.astro` monta o snippet com as mesmas tags, atributos, aspas e quebras de
+linha do painel. Em português, o HTML sai igual ao do KAYAK; em inglês e espanhol,
+muda só o texto. O snippet não leva classe, `rel` nem `noreferrer`: o KAYAK pede o
+código sem mudança e precisa saber de onde veio o clique. Todo o visual vem do
+contorno em volta dele.
 
-O código de incorporação entra no HTML exatamente como o KAYAK fornece, letra por
-letra, guardado como texto em `SELO_KAYAK`, no `site.ts`. A primeira versão
-reescrevia o código com o mesmo link e a mesma imagem, mas com aspas duplas, texto
-alternativo nos três idiomas, `rel="noopener"` e carregamento adiado. Em novembro de
-2026 a verificação do painel falhou, e o KAYAK avisa que um código modificado pode
-não ser reconhecido. A Olivia pediu o código original, sem mudança. Por isso o
-selo não tem `alt`: é o único ponto do site que fica abaixo da regra de texto
-alternativo, por exigência de terceiros.
-
-Todo o visual vem do contorno em volta do código, no `Footer.astro`. O Tailwind põe
-`height: auto` em toda imagem, o que anularia o `height='150px'` do código, então a
-altura é fixada ali. Ao trocar o selo no painel do KAYAK, colar o código novo
-inteiro em `SELO_KAYAK` e conferir a altura no rodapé.
+Antes do snippet, o site usou o selo laranja "Find us on KAYAK Guides". Primeiro
+ele foi reescrito com o mesmo link e a mesma imagem, e depois colado letra por
+letra, sem texto alternativo. Em novembro de 2026 a Olivia trocou o selo pelo
+snippet de texto, que segue a paleta e não deixa uma imagem sem descrição no
+site. As duas versões do selo estão no histórico do repositório.
 
 A verificação do KAYAK lê só o HTML do endereço informado e não segue
-redirecionamentos. A raiz do site (`/`) só encaminha para o idioma, não tem
-rodapé nem selo, então o endereço para a verificação é `https://inriowitholivia.com/en`.
+redirecionamentos. A raiz do site (`/`) só encaminha para o idioma e não tem
+rodapé. O endereço para a verificação é `https://inriowitholivia.com/pt`, a
+versão em que o snippet sai com o texto do painel.
 
 ### Nada é inventado
 

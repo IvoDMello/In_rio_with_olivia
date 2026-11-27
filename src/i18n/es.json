@@ -249,7 +249,11 @@
     "contato": "Contacto",
     "redes": "Redes",
     "cadastur": "Cadastur",
-    "direitos": "Todos los derechos reservados."
+    "direitos": "Todos los derechos reservados.",
+    "kayak": {
+      "texto": "Encuentra más ideas sobre qué hacer en la",
+      "link": "Guía de Viaje de KAYAK"
+    }
   },
   "avaliacoes": {
     "em": "en TripAdvisor",

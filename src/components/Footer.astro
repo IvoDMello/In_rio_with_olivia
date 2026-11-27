@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icone from './Icone.astro';
-import { CONTATO, SELO_KAYAK, SITE, linkWhatsApp, whatsappLegivel } from '~/config/site';
+import { CONTATO, LINK_KAYAK, SITE, linkWhatsApp, whatsappLegivel } from '~/config/site';
 import { dicionario, MENU, rota, type Idioma } from '~/i18n/config';
 
 interface Props {
@@ -37,6 +37,20 @@ const redes: Rede[] = [
   },
 ].filter(Boolean) as Rede[];
 
+/** Escapa texto do i18n antes de entrar no HTML montado a mao. */
+const html = (texto: string) =>
+  texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/*
+ * Snippet de HTML do painel do KAYAK, com as mesmas tags, atributos, aspas e
+ * quebras de linha. Em portugues sai com o texto do painel; em ingles e
+ * espanhol muda so o texto. Sem classe, `rel` nem noreferrer: o KAYAK pede o
+ * codigo sem mudanca e precisa ver de onde veio o clique.
+ */
+const snippetKayak =
+  LINK_KAYAK &&
+  `<p>\n ${html(t.rodape.kayak.texto)}\n <a href="${LINK_KAYAK}" target="_blank">${html(t.rodape.kayak.link)}</a>.\n</p>`;
+
 /** Enquanto nenhum canal estiver configurado, a coluna inteira fica de fora. */
 const temContato = Boolean(hrefWhats || CONTATO.email || redes.length);
 ---
@@ -57,15 +71,16 @@ const temContato = Boolean(hrefWhats || CONTATO.email || redes.length);
 
         {
           /*
-           * Selo oficial do KAYAK, com o codigo de incorporacao sem nenhuma
-           * mudanca (ver SELO_KAYAK). Todo o visual vem deste contorno: o
-           * Tailwind poe `height: auto` em toda imagem, o que anularia o
-           * height='150px' do codigo, entao a altura e fixada aqui.
+           * Snippet do KAYAK Guides. Todo o visual vem deste contorno, para o
+           * HTML do snippet sair igual ao do painel (ver snippetKayak).
            */
-          SELO_KAYAK && (
+          snippetKayak && (
             <div
-              class="mt-8 w-fit [&_a]:block [&_a]:rounded-md [&_a]:transition-opacity [&_a]:duration-200 [&_a:hover]:opacity-85 [&_img]:h-[150px] [&_img]:w-auto"
-              set:html={SELO_KAYAK}
+              class="mt-6 max-w-xs text-sm leading-relaxed text-nevoa/70
+                     [&_a]:text-nevoa/85 [&_a]:underline [&_a]:decoration-sol/70
+                     [&_a]:underline-offset-4 [&_a]:transition-colors [&_a]:duration-200
+                     [&_a:hover]:text-sol"
+              set:html={snippetKayak}
             />
           )
         }
