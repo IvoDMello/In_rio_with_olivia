@@ -389,13 +389,28 @@ assim aparece em todas as páginas, e o laranja do selo funciona como credencial
 sobre o Atlântico sem disputar atenção com o botão do WhatsApp. É a única cor fora
 da paleta no site, e foi aceita por ser a marca de terceiros.
 
-O link e a imagem são os do código de incorporação oficial, sem mudança, e ficam em
-`SELO_KAYAK`, no `site.ts`. O tamanho é o médio do painel do KAYAK, com 150px de
-altura, no lugar do pequeno, de 50px, usado antes. A imagem é carregada do servidor do KAYAK, e não da
-pasta do site, porque o CDN deles recusa downloads fora do navegador e porque é o
-selo oficial que eles reconhecem. O link não leva `noreferrer`, para o KAYAK saber
-de onde veio o clique. Os textos alternativos ficam em `rodape.kayak`, nos arquivos
-de i18n.
+O tamanho é o médio do painel do KAYAK, com 150px de altura, no lugar do pequeno,
+de 50px, usado antes. A imagem é carregada do servidor do KAYAK, e não da pasta do
+site, porque o CDN deles recusa downloads fora do navegador e porque é o selo
+oficial que eles reconhecem.
+
+O código de incorporação entra no HTML exatamente como o KAYAK fornece, letra por
+letra, guardado como texto em `SELO_KAYAK`, no `site.ts`. A primeira versão
+reescrevia o código com o mesmo link e a mesma imagem, mas com aspas duplas, texto
+alternativo nos três idiomas, `rel="noopener"` e carregamento adiado. Em novembro de
+2026 a verificação do painel falhou, e o KAYAK avisa que um código modificado pode
+não ser reconhecido. A Olivia pediu o código original, sem mudança. Por isso o
+selo não tem `alt`: é o único ponto do site que fica abaixo da regra de texto
+alternativo, por exigência de terceiros.
+
+Todo o visual vem do contorno em volta do código, no `Footer.astro`. O Tailwind põe
+`height: auto` em toda imagem, o que anularia o `height='150px'` do código, então a
+altura é fixada ali. Ao trocar o selo no painel do KAYAK, colar o código novo
+inteiro em `SELO_KAYAK` e conferir a altura no rodapé.
+
+A verificação do KAYAK lê só o HTML do endereço informado e não segue
+redirecionamentos. A raiz do site (`/`) só encaminha para o idioma, não tem
+rodapé nem selo, então o endereço para a verificação é `https://inriowitholivia.com/en`.
 
 ### Nada é inventado
 

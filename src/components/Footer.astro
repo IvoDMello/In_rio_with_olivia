@@ -57,28 +57,16 @@ const temContato = Boolean(hrefWhats || CONTATO.email || redes.length);
 
         {
           /*
-           * Selo oficial do KAYAK. Sem noreferrer de proposito: o KAYAK
-           * precisa ver de onde veio o clique para reconhecer o selo.
-           * A altura fica reservada antes de a imagem carregar.
+           * Selo oficial do KAYAK, com o codigo de incorporacao sem nenhuma
+           * mudanca (ver SELO_KAYAK). Todo o visual vem deste contorno: o
+           * Tailwind poe `height: auto` em toda imagem, o que anularia o
+           * height='150px' do codigo, entao a altura e fixada aqui.
            */
-          SELO_KAYAK.link && (
-            <a
-              href={SELO_KAYAK.link}
-              target="_blank"
-              rel="noopener"
-              data-analytics="kayak-rodape"
-              class="mt-8 block w-fit rounded-md transition-opacity duration-200 hover:opacity-85"
-            >
-              <img
-                src={SELO_KAYAK.imagem}
-                alt={t.rodape.kayak}
-                height={SELO_KAYAK.altura}
-                loading="lazy"
-                decoding="async"
-                class="block w-auto"
-                style={`height: ${SELO_KAYAK.altura}px`}
-              />
-            </a>
+          SELO_KAYAK && (
+            <div
+              class="mt-8 w-fit [&_a]:block [&_a]:rounded-md [&_a]:transition-opacity [&_a]:duration-200 [&_a:hover]:opacity-85 [&_img]:h-[150px] [&_img]:w-auto"
+              set:html={SELO_KAYAK}
+            />
           )
         }
       </div>
