@@ -294,7 +294,12 @@
     "galeria": {
       "rotulo": "Photos of {nome}",
       "anterior": "Previous photo",
-      "proxima": "Next photo"
+      "proxima": "Next photo",
+      "pausar": "Pause automatic rotation",
+      "continuar": "Resume automatic rotation",
+      "posicao": "{n} of {total}",
+      "tipo": "carousel",
+      "slide": "photo"
     },
     "naoEncontrado": {
       "titulo": "This page does not exist",
@@ -312,6 +317,7 @@
   "fotos": {
     "hero": "A group of travelers in helmets smiling at the camera next to moto taxis, on a favela street in Rio",
     "retrato": "Olivia, wearing her tour guide badge, in front of Christ the Redeemer",
+    "apresentacao": "Olivia, arms raised and wearing her tour guide badge, in front of Christ the Redeemer",
     "instagram": [
       "Olivia hanging from Pedra do Telégrafo, high above the sea in Guaratiba",
       "Olivia sitting on top of Morro Dois Irmãos, with the Lagoa and Christ the Redeemer behind her",

@@ -523,6 +523,42 @@ As candidatas ficaram em `fotos-cliente/`, fora do git:
 `turistas2.jpeg` (o original da atual). As anteriores continuam no histórico do
 repositório.
 
+### A apresentação da Home é um baralho de fotos
+
+Até novembro de 2026, o bloco "É um prazer conhecê-lo" da Home mostrava só o
+retrato, `olivia.jpg`: a Olivia de óculos escuros, de baixo para cima, sob o Cristo.
+Nesse mês ela mandou outra foto, de braços erguidos diante do Cristo, em
+`src/assets/fotos/apresentacao.jpg`, e pediu um carrossel estiloso com as duas.
+
+O bloco virou o componente `BaralhoFotos.astro`: as fotos ficam empilhadas como
+cópias impressas, a da frente inteira e a seguinte aparecendo por trás, deslocada
+para baixo e para a direita e um pouco desbotada. Um filete na cor do fundo separa
+as duas. A cada 5 segundos, a foto da frente se dissolve na seguinte, que entra um
+pouco ampliada e se acomoda devagar. A de trás troca junto, para mostrar sempre a
+próxima. A nova aparece por cima da que sai, que fica inteira por baixo até o fim:
+com as duas meio transparentes ao mesmo tempo, a foto de trás vazava por dentro da
+moldura.
+
+A primeira versão tinha botão de pausa, setas e os números das fotos embaixo, e a
+foto da frente deslizava para a esquerda e girava ao passar para trás. A Olivia não
+gostou: os controles sobravam e a troca chamava atenção demais. Por isso não há
+nada visível além das fotos. Tocar na foto ou arrastar para o lado troca na mão, e o
+mouse em cima, a foto fora da tela ou a aba escondida param a troca. O botão de
+pausa que a WCAG pede para conteúdo que se move sozinho continua existindo, mas só
+para o teclado: fica invisível e aparece sobre a foto quando recebe foco. Com
+`prefers-reduced-motion`, a troca automática não começa e o toque troca sem
+transição. Sem JavaScript, aparece a primeira foto com a segunda por trás.
+
+A foto nova vem na frente. Ela é horizontal e a moldura é 4:5, então só a largura é
+cortada: o recorte fica em `fotosApresentacao`, no `Home.astro`, e guarda as duas
+mãos e os braços do Cristo. As descrições ficam em `fotos.apresentacao` e
+`fotos.retrato`. Como eu trabalho continua com o retrato, sem baralho, e passou a
+usar `fotos.retrato` como descrição.
+
+A cópia atual da foto nova tem 1448 px de largura, e o recorte usa 869 px dela. No
+computador, em tela de alta densidade, fica um pouco abaixo do ideal. Trocar pelo
+arquivo original assim que ele chegar.
+
 ### Domínio .com registrado na KingHost, site na Cloudflare
 
 A seção 1 previa `inriowitholivia.com.br`. O domínio principal passou a ser

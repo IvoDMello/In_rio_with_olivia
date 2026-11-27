@@ -124,3 +124,11 @@ export function fotoOlivia(): ImageMetadata | undefined {
   const mapa = IMAGENS.fotos;
   return mapa['olivia'] ?? mapa['olivia-retrato'];
 }
+
+/**
+ * Foto do bloco de apresentacao da Home ("E um prazer conhece-lo"). E outra
+ * foto, e nao o retrato, para a Home e Como eu trabalho nao repetirem a mesma.
+ */
+export function fotoApresentacao(): ImageMetadata | undefined {
+  return IMAGENS.fotos['apresentacao'];
+}

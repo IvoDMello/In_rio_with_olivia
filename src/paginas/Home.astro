@@ -11,10 +11,11 @@ import CartaoArtigo from '~/components/CartaoArtigo.astro';
 import FaixaInstagram from '~/components/FaixaInstagram.astro';
 import ChamadaFinal from '~/components/ChamadaFinal.astro';
 import RioByNight from '~/components/RioByNight.astro';
+import BaralhoFotos from '~/components/BaralhoFotos.astro';
 
 import { CONTATO, RECURSOS, SITE } from '~/config/site';
 import { AVALIACOES } from '~/data/reviews';
-import { fotoHero, fotoOlivia } from '~/lib/imagens';
+import { fotoApresentacao, fotoHero, fotoOlivia } from '~/lib/imagens';
 import { especiais as carregaEspeciais, lugares as carregaLugares } from '~/lib/conteudo';
 import { artigosDe } from '~/lib/dicas';
 import { dicionario, rota, type Idioma } from '~/i18n/config';
@@ -39,7 +40,19 @@ const marcadas = AVALIACOES.filter((a) => a.destaque);
 const avaliacoesHome = (marcadas.length > 0 ? marcadas : AVALIACOES).slice(0, 3);
 
 const hero = fotoHero();
-const retrato = fotoOlivia();
+
+/**
+ * Fotos do bloco de apresentacao, empilhadas no BaralhoFotos. Primeiro a
+ * Olivia de bracos erguidos diante do Cristo, depois o retrato.
+ *
+ * A primeira e horizontal e a moldura e 4:5, entao so a largura e cortada.
+ * 30% deixa as duas maos e os bracos do Cristo inteiros, com a mesma folga
+ * dos dois lados. Trocando a foto, refazer o recorte.
+ */
+const fotosApresentacao = [
+  { src: fotoApresentacao(), alt: t.fotos.apresentacao, recorte: 'object-[30%_50%]' },
+  { src: fotoOlivia(), alt: t.fotos.retrato },
+];
 
 /**
  * Recorte da foto do hero, o grupo de clientes de capacete ao lado dos
@@ -137,13 +150,7 @@ const recorteHero = 'object-[50%_55%]';
       </div>
 
       <div class="revelar order-1 md:order-2">
-        <Foto
-          src={retrato}
-          alt={t.fotos.retrato}
-          proporcao="4 / 5"
-          sizes="(min-width: 768px) 45vw, 100vw"
-          class="rounded-sm"
-        />
+        <BaralhoFotos fotos={fotosApresentacao} nome={SITE.autora} lang={lang} />
       </div>
     </div>
   </Secao>

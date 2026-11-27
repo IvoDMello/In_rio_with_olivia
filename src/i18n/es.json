@@ -294,7 +294,12 @@
     "galeria": {
       "rotulo": "Fotos de {nome}",
       "anterior": "Foto anterior",
-      "proxima": "Foto siguiente"
+      "proxima": "Foto siguiente",
+      "pausar": "Pausar el cambio automático",
+      "continuar": "Reanudar el cambio automático",
+      "posicao": "{n} de {total}",
+      "tipo": "carrusel",
+      "slide": "foto"
     },
     "naoEncontrado": {
       "titulo": "Esta página no existe",
@@ -312,6 +317,7 @@
   "fotos": {
     "hero": "Un grupo de viajeros con casco sonriendo a la cámara junto a mototaxis, en una calle de una favela de Río",
     "retrato": "Olivia, con su credencial de guía de turismo, frente al Cristo Redentor",
+    "apresentacao": "Olivia, con los brazos en alto y su credencial de guía de turismo, frente al Cristo Redentor",
     "instagram": [
       "Olivia colgada de la Pedra do Telégrafo, muy por encima del mar, en Guaratiba",
       "Olivia sentada en la cima del Morro Dois Irmãos, con la Lagoa y el Cristo al fondo",

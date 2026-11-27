@@ -294,7 +294,12 @@
     "galeria": {
       "rotulo": "Fotos de {nome}",
       "anterior": "Foto anterior",
-      "proxima": "Próxima foto"
+      "proxima": "Próxima foto",
+      "pausar": "Pausar a troca automática",
+      "continuar": "Retomar a troca automática",
+      "posicao": "{n} de {total}",
+      "tipo": "carrossel",
+      "slide": "foto"
     },
     "naoEncontrado": {
       "titulo": "Esta página não existe",
@@ -312,6 +317,7 @@
   "fotos": {
     "hero": "Um grupo de viajantes de capacete sorrindo para a câmera ao lado de mototáxis, numa rua de favela do Rio",
     "retrato": "Olivia, com o crachá de guia de turismo, em frente ao Cristo Redentor",
+    "apresentacao": "Olivia, de braços erguidos e com o crachá de guia de turismo, em frente ao Cristo Redentor",
     "instagram": [
       "Olivia pendurada na Pedra do Telégrafo, bem acima do mar, em Guaratiba",
       "Olivia sentada no alto do Morro Dois Irmãos, com a Lagoa e o Cristo ao fundo",

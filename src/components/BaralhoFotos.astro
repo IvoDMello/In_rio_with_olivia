@@ -1,0 +1,327 @@
+---
+import type { ImageMetadata } from 'astro';
+import Foto from './Foto.astro';
+import { dicionario, type Idioma } from '~/i18n/config';
+
+/**
+ * Fotos empilhadas como copias impressas: a da frente inteira e a seguinte
+ * aparecendo por tras, deslocada para baixo e para a direita, um pouco
+ * desbotada. Um filete na cor do fundo separa as duas.
+ *
+ * A cada 5 segundos, a foto da frente se dissolve na seguinte, que entra um
+ * pouco ampliada e se acomoda devagar. A de tras troca junto, para mostrar
+ * sempre a proxima. Nada de botoes, numeros ou setas, a pedido da Olivia:
+ * tocar na foto ou arrastar para o lado troca na mao, e o mouse em cima, a
+ * foto fora da tela ou a aba escondida param a troca.
+ *
+ * Um botao de pausa existe so para o teclado: fica invisivel e aparece sobre
+ * a foto quando recebe foco, porque a WCAG pede um jeito de parar conteudo que
+ * se move sozinho. Com prefers-reduced-motion, a troca automatica nao comeca e
+ * o toque troca sem transicao.
+ *
+ * Sem JavaScript, aparece a primeira foto com a segunda por tras.
+ */
+interface Props {
+  fotos: { src: ImageMetadata | undefined; alt: string; recorte?: string }[];
+  /** Nome de quem aparece nas fotos, para o rotulo do carrossel. */
+  nome: string;
+  lang: Idioma;
+  sizes?: string;
+  /** Cor do fundo da secao: o filete que separa as duas copias usa ela. */
+  fundo?: 'branco' | 'nevoa';
+  class?: string;
+}
+
+const {
+  fotos: todas,
+  nome,
+  lang,
+  sizes = '(min-width: 768px) 45vw, 100vw',
+  fundo = 'branco',
+  class: classe = '',
+} = Astro.props;
+
+const t = dicionario(lang);
+const g = t.geral.galeria;
+const fotos = todas.filter((foto) => foto.src);
+const total = fotos.length;
+---
+
+{
+  total > 0 && (
+    <div
+      class:list={['baralho relative', classe]}
+      style={`--cor-fundo: var(--color-${fundo});`}
+      role="region"
+      aria-roledescription={g.tipo}
+      aria-label={g.rotulo.replace('{nome}', nome)}
+      data-baralho
+    >
+      <div class="palco" data-palco>
+        {total > 1 && (
+          <div class="camada camada-tras" aria-hidden="true">
+            {fotos.map((foto, i) => (
+              <div class="foto" data-foto data-ativa={i === 1 ? '' : undefined}>
+                <Foto src={foto.src} alt="" proporcao="4 / 5" sizes={sizes} class="h-full" classeImagem={foto.recorte} />
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div class="camada camada-frente" aria-live="off" data-frente>
+          {fotos.map((foto, i) => (
+            <div
+              class="foto"
+              role="group"
+              aria-roledescription={g.slide}
+              aria-label={g.posicao.replace('{n}', String(i + 1)).replace('{total}', String(total))}
+              aria-hidden={i === 0 ? undefined : 'true'}
+              data-foto
+              data-ativa={i === 0 ? '' : undefined}
+            >
+              <Foto src={foto.src} alt={foto.alt} proporcao="4 / 5" sizes={sizes} class="h-full" classeImagem={foto.recorte} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {total > 1 && (
+        <button
+          type="button"
+          class="pausa rounded-full bg-branco px-4 py-2 text-sm font-medium text-atlantico"
+          data-pausa
+          data-pausar={g.pausar}
+          data-continuar={g.continuar}
+          hidden
+        >
+          {g.pausar}
+        </button>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .baralho {
+    /* Quanto a foto de tras aparece, para baixo e para a direita. */
+    --d: 0.875rem;
+  }
+
+  @media (min-width: 768px) {
+    .baralho {
+      --d: 1.375rem;
+    }
+  }
+
+  /* A margem reserva o espaco da foto de tras, que sai do lugar por transform. */
+  .palco {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    margin: 0 var(--d) var(--d) 0;
+    touch-action: pan-y;
+  }
+
+  .camada {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .camada-tras {
+    transform: translate(var(--d), var(--d));
+    filter: saturate(0.55) brightness(1.06);
+  }
+
+  /* O filete na cor do fundo separa as copias, como papel sobre papel. */
+  .camada-frente {
+    box-shadow: 0 0 0 6px var(--cor-fundo);
+  }
+
+  [data-js] .camada-frente {
+    cursor: pointer;
+  }
+
+  .foto {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* A nova aparece por cima da que sai, e a que sai continua inteira por
+     baixo ate o fim. Se as duas ficassem meio transparentes ao mesmo tempo, a
+     foto de tras vazaria por dentro da moldura. */
+  .foto[data-ativa] {
+    z-index: 2;
+    opacity: 1;
+  }
+
+  .foto[data-saindo] {
+    z-index: 1;
+    opacity: 1;
+    transition: none;
+  }
+
+  /* A que entra vem um pouco ampliada e se acomoda devagar. A que sai guarda
+     o tamanho enquanto some (data-saindo), para nao dar um salto. */
+  .camada-frente .foto :global(img) {
+    transform: scale(1.06);
+  }
+
+  .camada-frente .foto[data-ativa] :global(img),
+  .camada-frente .foto[data-saindo] :global(img) {
+    transform: none;
+  }
+
+  .camada-frente .foto[data-ativa] :global(img) {
+    transition: transform 7s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* Invisivel ate receber foco pelo teclado; ai aparece sobre a foto. */
+  .pausa {
+    position: absolute;
+    bottom: calc(var(--d) + 0.75rem);
+    left: 0.75rem;
+    z-index: 10;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pausa:focus-visible {
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  /* Antes da primeira troca, a primeira foto fica parada, sem zoom. */
+  .camada-frente:not([data-trocou]) .foto[data-ativa] :global(img) {
+    transition: none;
+  }
+</style>
+
+<script>
+  const INTERVALO = 5000;
+  const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-baralho]').forEach((raiz) => {
+    const palco = raiz.querySelector<HTMLElement>('[data-palco]');
+    const frente = raiz.querySelector<HTMLElement>('[data-frente]');
+    const tras = raiz.querySelector<HTMLElement>('.camada-tras');
+    if (!palco || !frente || !tras) return;
+
+    const fotosFrente = Array.from(frente.querySelectorAll<HTMLElement>('[data-foto]'));
+    const fotosTras = Array.from(tras.querySelectorAll<HTMLElement>('[data-foto]'));
+    const total = fotosFrente.length;
+    if (total < 2) return;
+
+    const botaoPausa = raiz.querySelector<HTMLButtonElement>('[data-pausa]');
+
+    let atual = 0;
+    let pausadoPelaPessoa = reduzirMovimento.matches;
+    let naTela = false;
+    let mouseEmCima = false;
+    let relogio = 0;
+
+    // A que estava ativa fica marcada como saindo ate a nova terminar de
+    // aparecer por cima dela.
+    const marcar = (lista: HTMLElement[], indice: number) => {
+      lista.forEach((foto, i) => {
+        if (foto.hasAttribute('data-ativa') && i !== indice) {
+          foto.setAttribute('data-saindo', '');
+          window.setTimeout(() => foto.removeAttribute('data-saindo'), 1500);
+        }
+        // Dois toques seguidos podem trazer de volta a que ainda estava saindo.
+        if (i === indice) foto.removeAttribute('data-saindo');
+        foto.toggleAttribute('data-ativa', i === indice);
+      });
+    };
+
+    const irPara = (indice: number, pelaPessoa: boolean) => {
+      const novo = ((indice % total) + total) % total;
+      if (novo === atual) return;
+
+      atual = novo;
+      frente.setAttribute('data-trocou', '');
+      marcar(fotosFrente, atual);
+      marcar(fotosTras, (atual + 1) % total);
+      fotosFrente.forEach((foto, i) => {
+        if (i === atual) foto.removeAttribute('aria-hidden');
+        else foto.setAttribute('aria-hidden', 'true');
+      });
+
+      // Na troca automatica, o leitor de tela nao anuncia cada foto.
+      frente.setAttribute('aria-live', pelaPessoa ? 'polite' : 'off');
+    };
+
+    const deveRodar = () => naTela && !mouseEmCima && !pausadoPelaPessoa && !document.hidden;
+
+    // Recomeca a contagem do zero: depois de um toque, a foto fica 5 segundos.
+    const agendar = () => {
+      window.clearInterval(relogio);
+      relogio = deveRodar() ? window.setInterval(() => irPara(atual + 1, false), INTERVALO) : 0;
+    };
+
+    // Tocar na foto troca. Depois de arrastar, o clique que o navegador
+    // dispara no fim do gesto nao conta de novo.
+    let arrastou = false;
+    palco.addEventListener('click', () => {
+      if (arrastou) return;
+      irPara(atual + 1, true);
+      agendar();
+    });
+
+    let inicioX = 0;
+    let inicioY = 0;
+    palco.addEventListener('pointerdown', (evento) => {
+      inicioX = evento.clientX;
+      inicioY = evento.clientY;
+      arrastou = false;
+    });
+    palco.addEventListener('pointerup', (evento) => {
+      const dx = evento.clientX - inicioX;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(evento.clientY - inicioY)) {
+        arrastou = true;
+        irPara(atual + (dx < 0 ? 1 : -1), true);
+        agendar();
+      }
+    });
+
+    palco.addEventListener('pointerenter', (evento) => {
+      if (evento.pointerType !== 'mouse') return;
+      mouseEmCima = true;
+      agendar();
+    });
+    palco.addEventListener('pointerleave', () => {
+      mouseEmCima = false;
+      agendar();
+    });
+
+    botaoPausa?.addEventListener('click', () => {
+      pausadoPelaPessoa = !pausadoPelaPessoa;
+      botaoPausa.textContent =
+        (pausadoPelaPessoa ? botaoPausa.dataset.continuar : botaoPausa.dataset.pausar) ?? '';
+      agendar();
+    });
+
+    document.addEventListener('visibilitychange', agendar);
+
+    new IntersectionObserver(
+      ([entrada]) => {
+        naTela = Boolean(entrada?.isIntersecting);
+        agendar();
+      },
+      { threshold: 0.5 },
+    ).observe(palco);
+
+    raiz.setAttribute('data-js', '');
+    if (botaoPausa) {
+      botaoPausa.hidden = false;
+      if (pausadoPelaPessoa) botaoPausa.textContent = botaoPausa.dataset.continuar ?? '';
+    }
+  });
+</script>
