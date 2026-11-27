@@ -39,7 +39,11 @@ const redes: Rede[] = [
 
 /** Escapa texto do i18n antes de entrar no HTML montado a mao. */
 const html = (texto: string) =>
-  texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  texto
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
 
 /*
  * Snippet de HTML do painel do KAYAK, com as mesmas tags, atributos, aspas e
