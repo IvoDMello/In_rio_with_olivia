@@ -612,10 +612,11 @@ O que isso significa no projeto:
   Formspree, com o endereço em `FORMULARIO_ENDPOINT`, e o campo escondido contra
   robôs se chama `_gotcha`, o nome que o Formspree reconhece. Em novembro de
   2026 o envio passou a acontecer sem sair da página: a página de agradecimento
-  do Formspree é em inglês e tira a pessoa do site. O visitante vê "Mensagem
-  enviada" no idioma dele e, se falhar, um aviso com o texto digitado
-  preservado. Sem JavaScript, o envio comum continua valendo. Esse tipo de
-  envio exige o reCAPTCHA desligado no painel do Formspree.
+  do Formspree é em inglês e tira a pessoa do site, e trocá-la por uma do site
+  (Redirect) é recurso pago. O visitante vê "Mensagem enviada" no idioma dele
+  e, se falhar, um aviso com o texto digitado preservado. Sem JavaScript, o
+  envio comum continua valendo. Esse tipo de envio exige o CAPTCHA desligado
+  no painel do Formspree. O formulário entrou no ar em 30 de novembro de 2026.
 
 O DNS também fica na Cloudflare: os servidores de DNS do domínio, na KingHost,
 apontam para ela (`frida.ns.cloudflare.com` e `vicky.ns.cloudflare.com`). O

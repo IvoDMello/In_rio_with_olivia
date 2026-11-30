@@ -100,28 +100,44 @@ endereço oficial.
 A Cloudflare não recebe formulários. O Formspree recebe as mensagens e manda por
 e-mail.
 
+Feito em 30 de novembro de 2026. O formulário se chama "Contato do site", fica no
+projeto "My First Project" da conta da Olivia e manda as mensagens para o e-mail
+de contato dela. Os passos abaixo servem para refazer, se um dia for preciso.
+
 1. Em [formspree.io](https://formspree.io), crie uma conta **com o e-mail da
    Olivia**. É para esse e-mail que as mensagens vão.
-2. Crie um formulário novo (**New form**) chamado "Contato do site".
-3. Na aba **Settings** do formulário, desligue o **reCAPTCHA**. O site envia a
-   mensagem sem sair da página, e com o reCAPTCHA ligado o Formspree recusa esse
-   tipo de envio. Os robôs continuam barrados pelo campo escondido `_gotcha`.
-4. Copie o endereço dele, no formato `https://formspree.io/f/xxxxxxxx`.
-5. Cole em `FORMULARIO_ENDPOINT`, em [`src/config/site.ts`](src/config/site.ts), e
+2. O Formspree manda um e-mail de confirmação e só deixa criar formulários
+   depois que a Olivia clica no link. Se não chegar, procure no spam e na aba
+   Promoções do Gmail.
+3. Clique em **Add New**, escolha **New form** (não New project), dê o nome
+   "Contato do site", deixe o projeto "My First Project" e, em **Send emails
+   to**, o e-mail da Olivia.
+4. Na aba **Settings** do formulário, em **Spam protection**, confira:
+   - **CAPTCHA** em **Disabled**. Ele já vem assim e deve continuar: o site
+     envia a mensagem sem sair da página, e o desafio do CAPTCHA não teria onde
+     aparecer.
+   - **Formshield** ligado. É o filtro de spam do Formspree. De vez em quando
+     ele pode segurar uma mensagem de verdade, então vale olhar a aba
+     **Submissions** de tempos em tempos.
+
+   Os robôs também são barrados pelo campo escondido `_gotcha` do formulário.
+5. Na aba **Integration**, copie o endereço em **Form endpoint**, no formato
+   `https://formspree.io/f/xxxxxxxx`.
+6. Cole em `FORMULARIO_ENDPOINT`, em [`src/config/site.ts`](src/config/site.ts), e
    faça o commit. (Ou mande o endereço para o Claude fazer isso.) O push publica
    sozinho.
-6. Depois de publicado, mande uma mensagem de teste pelo formulário em
-   `/pt/contato` e confira se ela chega no e-mail da Olivia.
-
-No primeiro envio, o Formspree pode mandar um e-mail pedindo para confirmar o
-formulário. A Olivia precisa clicar no link, senão as mensagens não chegam.
+7. Depois de publicado, mande uma mensagem de teste pelo formulário em
+   `/pt/contato` e confira se ela chega no e-mail da Olivia e na aba
+   **Submissions**. Se o site ainda mostrar o formulário desativado, recarregue
+   com Ctrl+F5.
 
 Depois de enviar, o visitante continua na página e vê a confirmação no idioma
 dele. Se o envio falhar, o texto digitado continua no formulário e aparece um
 aviso para tentar de novo ou chamar no WhatsApp. Só quem estiver com o
 JavaScript desligado vê a página de confirmação do Formspree, em inglês, com um
-link para voltar ao site. O plano gratuito tem um limite mensal de envios, que
-aparece no painel do Formspree.
+link para voltar ao site. Trocar essa página por uma do site (**Redirect**, nas
+configurações) é recurso pago do Formspree. O plano gratuito tem um limite
+mensal de envios, que aparece no painel do Formspree.
 
 ## 5. Adicionar o domínio na Cloudflare
 
@@ -301,7 +317,7 @@ domínio passa a ficar todo num lugar só. Não é necessário para o site funci
 | `http://` não vai para `https://` | Always Use HTTPS desligado | Passo 9 |
 | O domínio para de abrir o site depois de uma publicação | A publicação desfez a ligação do passo 8 | Ligue de novo e peça ao Claude para declarar o domínio no `wrangler.jsonc` (a linha já está pronta lá, comentada) |
 | Formulário aparece desativado, com aviso | `FORMULARIO_ENDPOINT` vazio | Passo 4 |
-| Formulário mostra "A mensagem não foi enviada" | reCAPTCHA ligado no Formspree, ou limite mensal atingido | Passo 4. O motivo exato aparece no console do navegador (F12) |
+| Formulário mostra "A mensagem não foi enviada" | CAPTCHA ligado no Formspree, ou limite mensal atingido | Passo 4. O motivo exato aparece no console do navegador (F12) |
 | Mensagens do formulário não chegam | Formulário não confirmado no Formspree | Procure o e-mail de confirmação do Formspree, inclusive no spam |
 
 ## Arquivos envolvidos

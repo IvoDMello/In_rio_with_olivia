@@ -140,7 +140,7 @@ export const RECURSOS = {
 /**
  * Endpoint do formulario de contato.
  * Formspree: formulario "Contato do site", na conta da Olivia. As mensagens
- * vao para o e-mail de contato. O reCAPTCHA precisa ficar desligado nas
+ * vao para o e-mail de contato. O CAPTCHA precisa ficar desligado nas
  * configuracoes do formulario, porque o envio e feito sem sair da pagina.
  * Netlify Forms: deixe vazio e o atributo data-netlify cuida do envio.
  */
