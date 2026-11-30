@@ -1,6 +1,6 @@
 ---
 import BotaoWhatsApp from './BotaoWhatsApp.astro';
-import { CONTATO } from '~/config/site';
+import { CONTATO, linkEmail, linkGmail } from '~/config/site';
 import { dicionario, type Idioma } from '~/i18n/config';
 
 /**
@@ -83,7 +83,8 @@ const escura = fundo === 'atlantico';
         {
           CONTATO.email && (
             <a
-              href={`mailto:${CONTATO.email}`}
+              href={linkEmail(t.email.assunto)}
+              data-gmail={linkGmail(t.email.assunto)}
               class:list={[
                 'text-sm underline decoration-sol underline-offset-4 transition-colors duration-200',
                 escura ? 'text-nevoa/70 hover:text-branco' : 'text-pedra hover:text-atlantico',

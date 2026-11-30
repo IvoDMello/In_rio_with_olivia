@@ -226,5 +226,21 @@ const schema = {
         });
       }
     </script>
+
+    <script>
+      // No computador, os links de e-mail abrem a tela de nova mensagem do
+      // Gmail numa aba nova. O mailto do HTML continua valendo no celular, onde
+      // abre o app de e-mail do aparelho, e para quem esta sem JavaScript.
+      // "Computador" aqui e a tela com mouse: hover e ponteiro preciso.
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll<HTMLAnchorElement>('a[data-gmail]').forEach((link) => {
+          const gmail = link.dataset['gmail'];
+          if (!gmail) return;
+          link.href = gmail;
+          link.target = '_blank';
+          link.rel = 'noopener';
+        });
+      }
+    </script>
   </body>
 </html>

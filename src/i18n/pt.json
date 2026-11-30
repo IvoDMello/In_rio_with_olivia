@@ -291,6 +291,9 @@
     "noite": "Olá, Olivia! Tenho interesse no Rio by Night. Pode me contar como funciona?",
     "dica": "Olá, Olivia! Li o texto {nome} no seu site e gostaria de montar um roteiro parecido."
   },
+  "email": {
+    "assunto": "Passeio no Rio"
+  },
   "geral": {
     "fotoEmBreve": "Foto em breve",
     "galeria": {

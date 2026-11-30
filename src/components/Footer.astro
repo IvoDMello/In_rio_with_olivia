@@ -1,7 +1,15 @@
 ---
 import Logo from './Logo.astro';
 import Icone from './Icone.astro';
-import { CONTATO, LINK_KAYAK, SITE, linkWhatsApp, whatsappLegivel } from '~/config/site';
+import {
+  CONTATO,
+  LINK_KAYAK,
+  SITE,
+  linkEmail,
+  linkGmail,
+  linkWhatsApp,
+  whatsappLegivel,
+} from '~/config/site';
 import { dicionario, MENU, rota, type Idioma } from '~/i18n/config';
 
 interface Props {
@@ -137,7 +145,8 @@ const temContato = Boolean(hrefWhats || CONTATO.email || redes.length);
             CONTATO.email && (
               <li>
                 <a
-                  href={`mailto:${CONTATO.email}`}
+                  href={linkEmail(t.email.assunto)}
+                  data-gmail={linkGmail(t.email.assunto)}
                   class="inline-flex items-start gap-2.5 text-sm text-nevoa/80
                          transition-colors duration-200 hover:text-sol"
                 >

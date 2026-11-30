@@ -152,6 +152,34 @@ export function linkWhatsApp(mensagem: string): string {
   return `https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 }
 
+/**
+ * Link de e-mail com o assunto ja preenchido.
+ *
+ * E o mailto, que vai no HTML: no celular ele abre o app de e-mail do aparelho
+ * (no Android, em geral o proprio Gmail), e vale tambem sem JavaScript.
+ */
+export function linkEmail(assunto: string): string {
+  if (!CONTATO.email) return '';
+  return `mailto:${CONTATO.email}?subject=${encodeURIComponent(assunto)}`;
+}
+
+/**
+ * Tela de nova mensagem do Gmail, com destinatario e assunto preenchidos.
+ *
+ * Vai no atributo `data-gmail` dos links de e-mail. No computador, o script do
+ * BaseLayout troca o mailto por este endereco, porque ali o mailto abre o
+ * Outlook ou o app Email do Windows, que quase ninguem usa. No celular fica o
+ * mailto: pelo navegador do celular, o Gmail costuma abrir a caixa de entrada
+ * em vez da mensagem nova.
+ */
+export function linkGmail(assunto: string): string {
+  if (!CONTATO.email) return '';
+  return (
+    'https://mail.google.com/mail/?view=cm&fs=1' +
+    `&to=${encodeURIComponent(CONTATO.email)}&su=${encodeURIComponent(assunto)}`
+  );
+}
+
 /** Numero formatado para leitura humana, ex.: +55 21 99999-9999. */
 export function whatsappLegivel(): string {
   const d = CONTATO.whatsapp;

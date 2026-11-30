@@ -291,6 +291,9 @@
     "noite": "Hello Olivia! I am interested in Rio by Night. Could you tell me how it works?",
     "dica": "Hello Olivia! I read {nome} on your website and I would like to plan something similar."
   },
+  "email": {
+    "assunto": "Tour in Rio"
+  },
   "geral": {
     "fotoEmBreve": "Photo coming soon",
     "galeria": {

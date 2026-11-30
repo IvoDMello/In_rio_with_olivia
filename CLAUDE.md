@@ -408,6 +408,27 @@ redirecionamentos. A raiz do site (`/`) só encaminha para o idioma e não tem
 rodapé. O endereço para a verificação é `https://inriowitholivia.com/pt`, a
 versão em que o snippet sai com o texto do painel.
 
+### O e-mail abre o Gmail no computador
+
+Os links de e-mail (canal do Contato, rodapé e chamada final) eram `mailto:`. No
+Windows, isso abre o Outlook ou o app Email, que quase ninguém tem configurado, e
+o clique parece não fazer nada. Em novembro de 2026 a cliente pediu que o e-mail
+levasse direto ao Gmail.
+
+No computador, o link abre a tela de nova mensagem do Gmail numa aba nova, com o
+destinatário e o assunto preenchidos. No celular, continua o `mailto:`, que abre
+o app de e-mail do aparelho (no Android, em geral o próprio Gmail): pelo
+navegador do celular, o link do Gmail costuma abrir a caixa de entrada, sem a
+mensagem nova. "Computador" é a tela com mouse, `(hover: hover) and (pointer:
+fine)`.
+
+O HTML sai com o `mailto:` (`linkEmail`, no `site.ts`) e leva o endereço do Gmail
+em `data-gmail` (`linkGmail`). Um script do `BaseLayout` faz a troca quando a
+tela tem mouse, e sem JavaScript fica o `mailto:`. O assunto vem de `email.assunto`
+nos arquivos de i18n: "Passeio no Rio", "Tour in Rio", "Tour en Río". Quem não usa
+Gmail, ou não está logado, cai na tela de login do Google; ainda assim o endereço
+fica escrito no link, para copiar.
+
 ### Nada é inventado
 
 Onde falta informação real, o bloco não aparece, em vez de exibir conteúdo de exemplo:
