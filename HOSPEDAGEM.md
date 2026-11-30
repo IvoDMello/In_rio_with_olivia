@@ -103,15 +103,23 @@ e-mail.
 1. Em [formspree.io](https://formspree.io), crie uma conta **com o e-mail da
    Olivia**. É para esse e-mail que as mensagens vão.
 2. Crie um formulário novo (**New form**) chamado "Contato do site".
-3. Copie o endereço dele, no formato `https://formspree.io/f/xxxxxxxx`.
-4. Cole em `FORMULARIO_ENDPOINT`, em [`src/config/site.ts`](src/config/site.ts), e
+3. Na aba **Settings** do formulário, desligue o **reCAPTCHA**. O site envia a
+   mensagem sem sair da página, e com o reCAPTCHA ligado o Formspree recusa esse
+   tipo de envio. Os robôs continuam barrados pelo campo escondido `_gotcha`.
+4. Copie o endereço dele, no formato `https://formspree.io/f/xxxxxxxx`.
+5. Cole em `FORMULARIO_ENDPOINT`, em [`src/config/site.ts`](src/config/site.ts), e
    faça o commit. (Ou mande o endereço para o Claude fazer isso.) O push publica
    sozinho.
+6. Depois de publicado, mande uma mensagem de teste pelo formulário em
+   `/pt/contato` e confira se ela chega no e-mail da Olivia.
 
-No primeiro envio, o Formspree manda um e-mail pedindo para confirmar o
+No primeiro envio, o Formspree pode mandar um e-mail pedindo para confirmar o
 formulário. A Olivia precisa clicar no link, senão as mensagens não chegam.
 
-Depois de enviar, o visitante vê uma página de confirmação do Formspree com um
+Depois de enviar, o visitante continua na página e vê a confirmação no idioma
+dele. Se o envio falhar, o texto digitado continua no formulário e aparece um
+aviso para tentar de novo ou chamar no WhatsApp. Só quem estiver com o
+JavaScript desligado vê a página de confirmação do Formspree, em inglês, com um
 link para voltar ao site. O plano gratuito tem um limite mensal de envios, que
 aparece no painel do Formspree.
 
@@ -293,6 +301,7 @@ domínio passa a ficar todo num lugar só. Não é necessário para o site funci
 | `http://` não vai para `https://` | Always Use HTTPS desligado | Passo 9 |
 | O domínio para de abrir o site depois de uma publicação | A publicação desfez a ligação do passo 8 | Ligue de novo e peça ao Claude para declarar o domínio no `wrangler.jsonc` (a linha já está pronta lá, comentada) |
 | Formulário aparece desativado, com aviso | `FORMULARIO_ENDPOINT` vazio | Passo 4 |
+| Formulário mostra "A mensagem não foi enviada" | reCAPTCHA ligado no Formspree, ou limite mensal atingido | Passo 4. O motivo exato aparece no console do navegador (F12) |
 | Mensagens do formulário não chegam | Formulário não confirmado no Formspree | Procure o e-mail de confirmação do Formspree, inclusive no spam |
 
 ## Arquivos envolvidos

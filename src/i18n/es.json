@@ -203,6 +203,8 @@
       "enviar": "Enviar mensaje",
       "obrigatorio": "obligatorio",
       "sucesso": "Mensaje enviado. Te respondo en breve.",
+      "enviando": "Enviando...",
+      "erro": "El mensaje no se envió. Inténtalo de nuevo o escríbeme por WhatsApp o por correo.",
       "indisponivel": "El formulario todavía no está activo. Escríbeme por WhatsApp o por correo."
     },
     "faq": {

@@ -203,6 +203,8 @@
       "enviar": "Send message",
       "obrigatorio": "required",
       "sucesso": "Message sent. I will get back to you shortly.",
+      "enviando": "Sending...",
+      "erro": "Your message was not sent. Please try again, or reach me on WhatsApp or by email.",
       "indisponivel": "The form is not active yet. Please reach me on WhatsApp or by email."
     },
     "faq": {

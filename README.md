@@ -119,7 +119,9 @@ Para ver o site do jeito que a Cloudflare entrega, rode `npm run build` e depois
 O formulário de contato usa o Formspree: cole o endereço do formulário em
 `FORMULARIO_ENDPOINT`, em `src/config/site.ts`. Enquanto ele estiver vazio, o
 formulário aparece desativado com um aviso apontando para o WhatsApp, em vez de
-fingir que enviou.
+fingir que enviou. Com o endereço preenchido, o envio acontece sem sair da página
+e a confirmação aparece no idioma do visitante; por isso o reCAPTCHA precisa
+ficar desligado nas configurações do formulário no Formspree.
 
 O [`netlify.toml`](netlify.toml) e o [`vercel.json`](vercel.json) continuam no
 repositório para o caso de uma troca de serviço, mas não têm efeito na Cloudflare.

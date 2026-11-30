@@ -15,6 +15,12 @@ import { dicionario, TAG_HREFLANG, type Idioma } from '~/i18n/config';
  *
  * Na Cloudflare so o Formspree funciona. O campo escondido contra robos muda de
  * nome conforme o servico, porque o Formspree so reconhece `_gotcha`.
+ *
+ * Com o Formspree, o script envia sem sair da pagina e mostra a confirmacao no
+ * idioma do visitante. Se o envio falhar, o texto digitado continua no lugar e
+ * aparece um aviso apontando para o WhatsApp e o e-mail. Sem JavaScript, o
+ * envio comum continua funcionando e o visitante ve a pagina do Formspree, em
+ * ingles, com um link de volta.
  */
 interface Props {
   lang: Idioma;
@@ -51,6 +57,9 @@ const rotulo = 'mb-2 block text-sm font-medium text-atlantico';
   netlify-honeypot={!usaFormspree ? 'empresa' : undefined}
   class:list={['space-y-5', !ativo && 'pointer-events-none opacity-50']}
   aria-disabled={!ativo ? 'true' : undefined}
+  data-envio-na-pagina={usaFormspree ? '' : undefined}
+  data-texto-enviando={t.contato.formulario.enviando}
+  data-texto-erro={t.contato.formulario.erro}
 >
   {!usaFormspree && <input type="hidden" name="form-name" value="contato" />}
   <input type="hidden" name="idioma" value={TAG_HREFLANG[lang]} />
@@ -113,13 +122,86 @@ const rotulo = 'mb-2 block text-sm font-medium text-atlantico';
     <textarea id="mensagem" name="mensagem" rows="5" required class={campo}></textarea>
   </div>
 
+  <!-- Aviso de falha no envio. Fica vazio, e escondido, ate o script preencher.
+       Precisa existir desde o carregamento para o leitor de tela anunciar. -->
+  <p
+    role="alert"
+    data-erro
+    class="rounded-sm border border-sol/40 bg-sol/10 px-5 py-4 text-sm text-atlantico empty:hidden"
+  ></p>
+
   <button
     type="submit"
     disabled={!ativo}
     class="inline-flex items-center justify-center rounded-full bg-atlantico px-7 py-3.5
            text-[0.95rem] font-medium text-branco transition-colors duration-200
-           hover:bg-sol hover:text-atlantico disabled:cursor-not-allowed"
+           hover:bg-sol hover:text-atlantico disabled:cursor-not-allowed
+           aria-disabled:cursor-wait"
   >
     {t.contato.formulario.enviar}
   </button>
 </form>
+
+{
+  usaFormspree && (
+    <div
+      id="formulario-enviado"
+      hidden
+      tabindex="-1"
+      class="rounded-sm bg-nevoa px-6 py-5 text-atlantico focus:outline-none"
+    >
+      <p>{t.contato.formulario.sucesso}</p>
+    </div>
+  )
+}
+
+<script>
+  // Envio pelo Formspree sem sair da pagina. O formulario so ganha o atributo
+  // data-envio-na-pagina quando ha endereco do Formspree; sem ele, nada muda.
+  document.querySelectorAll<HTMLFormElement>('form[data-envio-na-pagina]').forEach((form) => {
+    const botao = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const erro = form.querySelector<HTMLElement>('[data-erro]');
+    const enviado = document.getElementById('formulario-enviado');
+    if (!botao || !erro || !enviado) return;
+
+    const textoBotao = botao.textContent;
+    let enviando = false;
+
+    form.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      if (enviando) return;
+
+      // O botao nao recebe `disabled`: isso tiraria o foco dele no meio do
+      // envio. A trava e a variavel `enviando`.
+      enviando = true;
+      erro.textContent = '';
+      botao.textContent = form.dataset['textoEnviando'] ?? '';
+      botao.setAttribute('aria-disabled', 'true');
+
+      try {
+        const resposta = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!resposta.ok) {
+          throw new Error(`Formspree respondeu ${resposta.status}: ${await resposta.text()}`);
+        }
+
+        form.hidden = true;
+        enviado.hidden = false;
+        enviado.focus();
+      } catch (falha) {
+        // O Formspree explica o erro em ingles, e o visitante nao tem o que
+        // fazer com isso. Ele ve so o aviso no idioma dele; o motivo fica no
+        // console para quem estiver investigando.
+        console.error(falha);
+        erro.textContent = form.dataset['textoErro'] ?? '';
+      } finally {
+        enviando = false;
+        botao.textContent = textoBotao;
+        botao.removeAttribute('aria-disabled');
+      }
+    });
+  });
+</script>
