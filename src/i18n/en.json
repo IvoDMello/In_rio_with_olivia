@@ -196,6 +196,8 @@
       "titulo": "Or write to me here",
       "nome": "Name",
       "email": "Email",
+      "whatsapp": "WhatsApp (with country code)",
+      "whatsappDica": "+1 212 555 0123",
       "datas": "Dates in Rio",
       "datasDica": "For example: March 12 to 16",
       "pessoas": "Number of people",

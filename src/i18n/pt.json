@@ -196,6 +196,8 @@
       "titulo": "Ou me escreva por aqui",
       "nome": "Nome",
       "email": "E-mail",
+      "whatsapp": "WhatsApp (com DDI)",
+      "whatsappDica": "+55 21 99999-9999",
       "datas": "Datas no Rio",
       "datasDica": "Por exemplo: 12 a 16 de março",
       "pessoas": "Número de pessoas",

@@ -638,6 +638,12 @@ O que isso significa no projeto:
   e, se falhar, um aviso com o texto digitado preservado. Sem JavaScript, o
   envio comum continua valendo. Esse tipo de envio exige o CAPTCHA desligado
   no painel do Formspree. O formulário entrou no ar em 30 de novembro de 2026.
+  No mesmo dia ganhou o campo **WhatsApp**, para a Olivia poder responder por
+  lá. Ele é opcional, porque parte do público (americanos, principalmente) usa
+  pouco o WhatsApp e ficaria sem enviar; o e-mail continua obrigatório. O
+  rótulo pede o código do país, e o campo não valida formato, que muda de país
+  para país. O Nome passou a ocupar a linha toda, e E-mail e WhatsApp ficam lado
+  a lado.
 
 O DNS também fica na Cloudflare: os servidores de DNS do domínio, na KingHost,
 apontam para ela (`frida.ns.cloudflare.com` e `vicky.ns.cloudflare.com`). O

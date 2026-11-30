@@ -196,6 +196,8 @@
       "titulo": "O escríbeme por aquí",
       "nome": "Nombre",
       "email": "Correo",
+      "whatsapp": "WhatsApp (con código de país)",
+      "whatsappDica": "+54 9 11 1234 5678",
       "datas": "Fechas en Río",
       "datasDica": "Por ejemplo: del 12 al 16 de marzo",
       "pessoas": "Número de personas",
