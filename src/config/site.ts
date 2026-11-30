@@ -139,11 +139,12 @@ export const RECURSOS = {
 
 /**
  * Endpoint do formulario de contato.
- * Formspree: 'https://formspree.io/f/XXXXXXXX'
+ * Formspree: formulario "Contato do site", na conta da Olivia. As mensagens
+ * vao para o e-mail de contato. O reCAPTCHA precisa ficar desligado nas
+ * configuracoes do formulario, porque o envio e feito sem sair da pagina.
  * Netlify Forms: deixe vazio e o atributo data-netlify cuida do envio.
- * PENDENTE
  */
-export const FORMULARIO_ENDPOINT: string = '';
+export const FORMULARIO_ENDPOINT: string = 'https://formspree.io/f/xdegrwgw';
 
 /** Monta um link wa.me com mensagem ja preenchida. */
 export function linkWhatsApp(mensagem: string): string {
